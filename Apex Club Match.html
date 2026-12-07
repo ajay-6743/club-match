@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex Club Match</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<style>
+:root{--bg:#2f3cf0;--hd:#fff;--card:#fff;--ink:#151736;--mut:#575c86;--line:#151736;--sh:#151736;--hi:#ffd84a;--oi:#151736;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1233;--card:#1b1f55;--ink:#f3f4ff;--mut:#b4b9e8;--line:#7077ff;--sh:#000}}
+:root[data-theme="dark"]{--bg:#0f1233;--card:#1b1f55;--ink:#f3f4ff;--mut:#b4b9e8;--line:#7077ff;--sh:#000}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,::before,::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--hd);font:500 17px/1.5 "Bricolage Grotesque","Avenir Next",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 18px 56px}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,10vw,4rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,6.5vw,2.3rem);letter-spacing:-.02em}
+h1:focus,h2:focus{outline:0}
+.lead{font-size:1.15rem;margin:14px 0 26px;max-width:34em}
+.cnt{margin:0 0 8px;font-size:.95rem}
+.pg{display:flex;gap:4px;margin-bottom:22px}
+.pg i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3)}
+.pg i.d{background:var(--hi)}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.opt,.go{border:3px solid var(--line);box-shadow:4px 4px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px}
+.opt:hover,.go:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}
+.opt.on,.go{background:var(--hi);color:var(--oi)}
+.go{border-radius:999px;padding:12px 28px;font-weight:800;font-size:1.1rem;margin-top:6px}
+.ghost{background:none;border:0;color:var(--hd);text-decoration:underline;padding:8px 0;margin-top:18px}
+.res{display:flex;gap:14px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:16px;margin-top:18px;box-shadow:5px 5px 0 var(--sh)}
+.rk{flex:none;width:44px;height:44px;border-radius:50%;background:var(--hi);color:var(--oi);border:3px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:1.25rem}
+.bd{flex:1;min-width:0}
+.res h3{font-size:1.3rem}
+.res p{margin:8px 0 0}
+.res small{display:block;margin-top:6px;color:var(--mut);font-size:.9rem;line-height:1.4}
+.note{margin:26px 0 20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D={S:"giving back to your community",L:"leading and organizing",C:"friendly competition",T:"STEM and building things",H:"health and wellness",B:"business and money",A:"creating and making art",W:"reading and writing",U:"culture and languages",P:"debate and world issues",F:"faith and big questions",G:"relaxed, social hangouts",E:"nature and animals"};
+const Q=`It’s a free Saturday. What sounds best?|Volunteering at a food drive or park clean-up~SE|Building, coding, or tinkering on a project~TA|Game night with friends~GC|Sketching, writing, or jamming on an instrument~AW|Debating current events or planning a big event~PL
+Which class would you enjoy most?|Biology or health science~HT|Government, history, or world affairs~PU|Computer science, engineering, or physics~TC|Business, finance, or marketing~BL|English, art, or theater~WA
+In a group project, you’re usually the…|Leader who organizes everyone~LP|Researcher who digs into the details~TW|Creative who comes up with the ideas~AG|Helper who makes sure everyone feels included~SG
+How do you feel about competing?|Love it. I want the trophy and the state title~CL|Fun, as long as it’s a friendly team challenge~CG|I’d rather collaborate than keep score~SG|I like competing by pitching, presenting, or arguing~PB
+Which topic could you talk about for an hour?|Cultures, languages, and traditions~UG|Faith, beliefs, and big life questions~FP|Mental health and how the brain works~HG|Animals, nature, and the environment~ES|Stocks, startups, and entrepreneurship~BC
+What kind of impact do you want to make?|Help people directly through service~SH|Speak up and shape policy on big issues~PL|Invent or engineer something new~TA|Bring people together to build community~GU|Make something beautiful that others enjoy~AG
+Your ideal club meeting feels like…|A workshop where we make or build something~AT|A discussion where everyone shares opinions~PW|Snacks, games, and zero stress~GG|A practice session before a big competition~CT|A service project with a clear purpose~SL
+Which future job sounds coolest?|Doctor, nurse, or medical researcher~HT|Lawyer, politician, or diplomat~PU|Engineer or software developer~TC|Entrepreneur or financial analyst~BL|Author, artist, or performer~AW|Teacher or community organizer~SL
+Which sentence sounds most like you?|I want to share and celebrate my culture~UG|My faith is a big part of my life~FS|I’m happiest around animals and the outdoors~EG|Friends come to me for advice~HG|I’m always the one planning the next event~LS
+What do you most want out of a club?|Skills for my resume and college apps~LB|Service hours for NHS or Key Club~SL|New friends and a place to belong~GU|A creative hobby to unwind~AG|Hands-on experience in a career field~TH
+How often could you make it to a club?|Once a month, keep it light~1|Every other week~2|Every week or more, I’m all in~3`.split("\n").map(l=>{const p=l.split("|");return{q:p[0],o:p.slice(1).map(x=>x.split("~"))}});
+const C=`AFC (Apex For Christ)|FSG|3|Devotions, guest speakers from local churches, and food and toy drives.|Wednesday mornings, Aux Gym|Remind @afc2027
+American Mock World Health Organization|PHC|0|Represent countries, debate global health issues, and prep for an April conference.|Day not listed, Room 4410|Remind @apexamwho
+American Red Cross Club|SH|2|Blood drives and service projects that can count toward NHS hours.|Every other Monday, Room 4105|Remind @ahsrcc27
+Apex ASL Club|UG|2|Learn American Sign Language through fun activities. No experience needed, and snacks are provided.|Every other Friday, Room 4418|Remind @asl4ahs
+Apex Chess Club|GC|3|A stress-free place to play chess at any level, with snacks.|Tuesdays, Room 4201|Remind @apexccb
+Apex DECA|BCL|2|Business and marketing competitions, conferences, and workshops.|Every other Thursday, Room 2316|Remind @apexdeca26
+Apex Dungeons and Dragons Club|GA|3|Tabletop RPGs like D&amp;D, Pathfinder, and Vampire: The Masquerade.|Wednesdays, Room 2410|Remind @apexdnd
+Apex Engineering Club|TA|1|Prototyping projects, guest speakers, and career insights across engineering fields.|First Thursday of the month, Room 4415|Remind @apexengine
+Apex Health and Wellness Club|HGA|2|Crafts, food-making, and activities about nutritional, mental, and physical wellness.|Every other Friday, Room 3214|Instagram @Apexhealth.wellness
+Apex HOSA|HCS|3|Future health professionals: clinical workshops, competitive events, and service.|Thursdays, Room 3400 Collab Space|Remind @ahshosa267
+Apex Model UN|PC|3|Role-play world leaders, debate global crises, and compete at conferences.|Mondays, Room 4416|Remind @apexmod
+Apex Travel Club|UG|0|Join students and staff on EF educational tours around the world.|Date TBD|Ask advisor Ms. Gonzalez
+Apex Young Investors|BC|2|A virtual stock market simulation plus competitions like Wharton’s.|Every other Monday, Room 4410|Remind @apxinvest
+Architectural Design Club|AT|2|Sketching, the design process, and how architecture serves people.|Every other Thursday after school, Room 2411|Remind @ahsarchdes
+Asian Student Union|UGS|2|Celebrate Asian cultures with food, games, and events. Open to everyone.|Every other Friday after school, Room 2212|Remind @ahsasians
+Battle of the Books|WC|3|Read from a list of 16 books, then answer questions in a competition.|Mondays, Media Center|Instagram @ahs.battle
+Black Student Union|USL|2|Community, service, the Block Party, the HBCU Fair, and a step team.|Every other Tuesday, Room 3414|Remind @apexhsbsu
+Book Club|WG|2|Read many genres and talk about them in a relaxed setting.|Every other Wednesday, Media Center|Remind @apexb00k
+Calligraphy Club|AWG|2|Calligraphy, hand-lettering, and bullet journaling, with boba.|Every other Friday, Room 4201|Remind @ahscalli
+Cougars Rock|AG|3|Play and perform rock music, and teach or learn instruments from peers.|Mondays (may vary), room not listed|Remind @99fhg6c
+Crochet Club|AG|2|A casual space to crochet, knit, or learn from other crafters.|Every other Tuesday, Room 2216|Remind @apexcro
+Debate Club|PC|2|Argue relevant topics and win awards. Great for future lawyers and politicians.|Every other Thursday, Room 3101|Remind Ahsdebate
+Disease Awareness Club|HT|2|Learn the diagnosis, prognosis, and treatment of different diseases.|Every other Wednesday, room not listed|Ask advisor Ms. Senff
+Drama Club|AG|1|Apex’s theatre program: three shows a year and monthly open meetings.|First Thursday of the month, Room 1205|Remind @peakplayer
+Endangered Species Club|ES|0|Spotlight a new endangered animal each meeting, with an activity and a vote on the next one.|Day not listed|Watch for its Remind and Instagram, or ask Ms. George
+Environmental Club|ES|3|Guest speakers, recycling projects, and hands-on community clean-ups.|Tuesdays, Room 4313|Remind @greenapex
+French Club|US|1|Celebrate French culture and earn service hours for Key Club and NHS. No French needed.|Tuesdays after school once a month, Room 4109|Instagram @apexhsfrenchclub
+Future Business Leaders of America (FBLA)|BLC|2|Business competitions and conferences that build leadership skills.|Every other Wednesday, Room 2405|Remind @3ae82d4
+Future Foundations|SL|2|Mentor elementary students through activities and outreach. Service hours available.|Every other Wednesday, room not listed|Instagram @future.foundationsahs
+Game Show Club|GC|2|Jeopardy, Wheel of Fortune, Family Feud, and more in the classroom.|Every other Monday, Room 2324|Remind @gameshows
+German Club|UG|2|Learn German language and culture through games. No German needed.|Every other Thursday after school, Room 4111|maseman.org (Apex HS German Club)
+High School Alliance for Future Physicians|HT|0|Hands-on medical experiences, college guidance, and research skills.|Date TBD|Ask advisor Ms. Clark
+Interfaith Club|FU|3|A welcoming place to learn about and discuss religion.|Thursdays, Room 2210|Remind apexifc
+Key Club|SL|2|Service projects and volunteering that build leadership.|Every other Thursday, Media Center|Remind @ahskcfr27, ahskcso27, ahskcju27, or ahskcse27
+Leading Scholars|SL|2|Scholarship application help, expert speakers, and volunteering.|Every other Friday, room not listed|Remind @leadingSC
+MSA (Muslim Students Association)|FUS|3|A supportive community for Muslim students and allies: faith, culture, and service.|Fridays, Room 4401|Remind @apexmsa27
+National Art Honors Society (NAHS)|AS|3|An art honors society. No description was listed, so ask the advisor for details.|Wednesdays (lunch every other week, after school weekly), Room 1414|Ask advisor Mrs. Sudkamp
+Pink Ribbon Club|HS|1|Learn about breast cancer and spread awareness through fun activities.|First Wednesday of the month, Room 2315|Remind @ahspink27
+Political Club|PG|3|An open forum to discuss U.S. politics, plus volunteer opportunities.|Tuesdays, Room 3203|Ask advisor Mrs. Krivensky
+Project Unify|SG|1|Students with and without disabilities connect through crafts and GiGi’s Playhouse volunteering.|Monthly, Room 1402|Just show up! Remind @dd7238
+Psychology Club|HG|2|Learn how the human brain works in a safe, student-led community.|Every other Tuesday, Room 4414|Remind @apexpsych
+Research Science Innovation (RSI)|TW|2|Connect with professors and learn to write academic research papers.|Every other Monday, Room 4307|Remind @rsi2026
+Robotics Club|TC|3|Build, engineer, and program competitive robots.|Wednesdays and Thursdays, Room 4412|Ask advisor Mrs. Yale
+SADD (Students Against Destructive Decisions)|HSL|1|Wellness and smart decision-making that make school healthier and safer.|Monthly at lunch, Room 3407 Collab Space|Remind @b6897c
+Science Olympiad|TC|0|A team STEM competition with 23 knowledge and build events.|Date TBD, Room 2217|Remind @winscioly
+SkillsUSA|CTL|1|Compete in skilled trades while building leadership and teamwork.|First Monday of the month, Room 2303|Remind @susa2526
+Society of Latin-Americans (SLA)|UGS|2|A community for Hispanic and Latino students and anyone curious about the culture.|Every other Friday, Room 4105|Remind @apexsla26
+Student Council|LS|3|Plan school events and build leadership skills to shape Apex’s culture.|Wednesdays, Room 3206|Ask advisor Mrs. Nobles
+TSA|TC|2|Explore tech and compete at regional, state, and national events.|Every other Tuesday, Room 2400 Collab Space|Instagram @apextsa
+Women In STEM|TGL|2|A supportive space for girls in STEM with hackathons and guest speakers. Everyone welcome.|Every other Thursday, Room 2314|Remind @ahswtech
+Writer’s Club|WAG|3|Weekly writing prompts or your own projects in a chill space.|Thursdays, Room 2413|Remind @writers386`.split("\n").map(l=>{const p=l.split("|");return{n:p[0],t:p[1],f:+p[2],b:p[3],m:p[4],j:p[5]}});
+const app=document.getElementById("app");let i=0,a=[];
+function draw(h){app.innerHTML=h;const e=app.querySelector("h1,h2");e.tabIndex=-1;e.focus({preventScroll:true});scrollTo(0,0)}
+function intro(){i=0;a=[];draw(`<h1>Find your Apex club</h1><p class="lead">Answer ${Q.length} quick questions and get your 10 best-matching clubs, each with the reason it fits you.</p><button class="go" onclick="ask()">Start the quiz</button>`)}
+function ask(){if(i>=Q.length)return show();const q=Q[i];draw(`<p class="cnt">Question ${i+1} of ${Q.length}</p><div class="pg">${Q.map((_,k)=>`<i class="${k<i?"d":""}"></i>`).join("")}</div><h2>${q.q}</h2>${q.o.map((o,k)=>`<button class="opt${a[i]===o[1]?" on":""}" onclick="pick(${k})">${o[0]}</button>`).join("")}${i?`<button class="ghost" onclick="back()">Back</button>`:""}`)}
+function pick(k){a[i]=Q[i].o[k][1];i++;ask()}
+function back(){i--;ask()}
+function show(){
+const u={};a.slice(0,-1).forEach(c=>[...c].forEach((k,n)=>u[k]=(u[k]||0)+(n?1:2)));
+const p=+a[a.length-1];
+const r=C.map(c=>{let s=0;[...c.t].forEach((k,n)=>s+=(u[k]||0)*(3-n));if(c.f&&p)s+=c.f==p?5:Math.abs(c.f-p)==1?2:0;return{...c,s}}).sort((x,y)=>y.s-x.s).slice(0,10);
+const why=c=>{const w=k=>(u[k]||0)*(3-c.t.indexOf(k));const sh=[...new Set(c.t)].filter(k=>u[k]).sort((x,y)=>w(y)-w(x)).slice(0,2);let t=sh.length?`Your answers show you’re into ${sh.map(k=>`<b>${D[k]}</b>`).join(" and ")}, and this club puts ${sh.length>1?"both":"that"} to use.`:"A fresh pick to stretch your interests.";if(c.f&&c.f==p)t+=" It also meets as often as you wanted.";return t};
+draw(`<h1>Your top 10 clubs</h1><p class="lead">Ranked from best match down. Each reason comes from your answers.</p>${r.map((c,n)=>`<article class="res"><div class="rk">${n+1}</div><div class="bd"><h3>${c.n}</h3><p>${why(c)}</p><p>${c.b}</p><small><b>Meets:</b> ${c.m}</small><small><b>Join:</b> ${c.j}</small></div></article>`).join("")}<p class="note">Run a club? The Inter-Club Council (ICC) is for club presidents. It meets once a month on Fridays in the Media Center (Remind @apexicc).</p><button class="go" onclick="intro()">Retake the quiz</button>`)}
+intro();
+</script>
+</body>
+</html>
